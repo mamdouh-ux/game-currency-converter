@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: GG.deals game page (synthetic, structure only)</title>
+  </head>
+  <body>
+    <!-- Region picker: current value, then the list of choices -->
+    <div class="settings-menu-select">
+      <span class="settings-menu-select-action-value"><span class="region-icon"><span class="flag-regular-icon flag-regular-icon-us"></span></span> United States</span>
+      <ul class="dropdown-menu list-regions">
+        <li class="settings-menu-select-option"><span class="region-icon"><span class="flag-regular-icon flag-regular-icon-br"></span></span> Brazil</li>
+      </ul>
+    </div>
+    <a href="#">Under $5</a>
+    <a id="steam-link" href="https://store.steampowered.com/app/999999/">Steam page</a>
+
+    <div id="game-header-current-prices">
+      <div class="game-header-price-box" id="hdr-official">
+        <span class="game-info-price-label">Official Stores:</span>
+        <a class="game-header-price"><span class="layout-game-header price-container"><span class="price-wrapper"><span class="price-inner-wrapper"><span class="price">$18.00</span></span></span></span>
+          <span class="labels-bottom"><span class="discount">-70%</span></span></a>
+      </div>
+    </div>
+    <div id="game-header-historical-low-prices">
+      <div class="game-header-price-box" id="hdr-hist">
+        <a class="game-header-price"><span class="layout-game-header price-container"><span class="price-wrapper"><span class="price-inner-wrapper"><span class="price">$12.00</span></span></span></span></a>
+      </div>
+    </div>
+
+    <div class="game-deals-item" data-shop-name="Steam" data-deal-value="18.00" id="row-steam">
+      <div class="game-info-wrapper">
+        <a class="game-info-title">Fixture Game <span class="sr-only">- Steam</span></a>
+        <div class="relative price-info-with-label">
+          <span class="layout-game-deal price-container"><span class="price-wrapper"><a class="price-inner-wrapper">
+            <span class="labels-inline"><span class="base-price label"><span class="sr-only">Regular price: </span>$60.00</span><span class="discount"><span class="sr-only">Discount: </span>-70%</span></span>
+            <span class="price"><span class="sr-only">Current price: </span>$18.00</span></a></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-deals-item" data-shop-name="Keyshop" data-deal-value="15.00" id="row-key">
+      <div class="game-info-wrapper">
+        <div class="relative price-info-with-label">
+          <span class="layout-game-deal price-container"><span class="price-wrapper"><a class="price-inner-wrapper">
+            <span class="price with-tooltip" data-tippy-content="Price with fee: ~$15.00"><span class="sr-only">Current price: </span>~$15.00</span></a></span>
+            <span class="labels-bottom"><span class="price-label label-fee">with ~$1.00 fee</span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-deals-item" data-shop-name="Odd shop" data-deal-value="99.00" id="row-mismatch">
+      <span class="price-container"><span class="price"><span class="sr-only">Current price: </span>$10.00</span></span>
+    </div>
+
+    <div class="game-lowest-price-row" id="low-active">
+      <span class="price-type">12 months low:</span>
+      <span class="layout-inline price-container"><span class="price">$15.00</span></span>
+      <div class="game-lowest-price-col active">currently active</div>
+    </div>
+    <div class="game-lowest-price-row" id="low-ended">
+      <span class="price-type">all time low:</span>
+      <span class="layout-inline price-container"><span class="price">$13.00</span></span>
+      <div class="game-lowest-price-col">Ended 4 years ago</div>
+    </div>
+
+    <div id="bundle-table-1">
+      <span>6 Games</span><span class="price"><span class="price-inner numeric">$10.00</span></span>
+    </div>
+
+    <p id="prose">The lowest price for Fixture Game is $15.00 at a keyshop.</p>
+    <div id="later"></div>
+    <script>
+      // A pop-up (e.g. bundle offers) loaded after the page.
+      setTimeout(() => {
+        document.getElementById("later").innerHTML = '<div class="price game-price"><span class="price-inner game-price-current" id="popup">$8.00</span></div>';
+      }, 600);
+    </script>
+  </body>
+</html>

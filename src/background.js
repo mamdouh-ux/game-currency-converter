@@ -120,6 +120,38 @@ async function fetchSteamPriceCurrency(country) {
   return typeof code === "string" && /^[A-Z]{3}$/.test(code) ? code : null;
 }
 
+/**
+ * A game's price in the user's own Steam country (used on GG.deals, which only shows
+ * the price of its own region). Only the app ID and the 2-letter country are sent.
+ * Results are cached for an hour in session storage (cleared when the browser closes).
+ * Returns { currency, initial, final, discountPercent } in major units, { free: true },
+ * { unavailable: true } or null on error.
+ */
+const STEAM_PRICE_TTL_MS = 60 * 60 * 1000;
+
+async function fetchSteamAppPrice(appid, country) {
+  if (!/^[0-9]{1,10}$/.test(String(appid)) || !/^[A-Z]{2}$/.test(country || "")) return null;
+  const key = `steamPrice:${appid}:${country}`;
+  const cached = (await chrome.storage.session.get(key))[key];
+  if (cached && Date.now() - cached.at < STEAM_PRICE_TTL_MS) return cached.value;
+  const url = `https://store.steampowered.com/api/appdetails/?appids=${appid}&cc=${country}&filters=price_overview,basic`;
+  const response = await fetch(url, { credentials: "omit" });
+  if (!response.ok) return null;
+  const entry = (await response.json())?.[String(appid)];
+  let value;
+  if (!entry?.success) value = { unavailable: true };
+  else if (entry.data?.is_free) value = { free: true };
+  else {
+    const p = entry.data?.price_overview;
+    const ok = p && /^[A-Z]{3}$/.test(p.currency) && Number.isInteger(p.final) && p.final >= 0 && Number.isInteger(p.initial);
+    value = ok
+      ? { currency: p.currency, initial: p.initial / 100, final: p.final / 100, discountPercent: Number(p.discount_percent) || 0 }
+      : { unavailable: true };
+  }
+  await chrome.storage.session.set({ [key]: { at: Date.now(), value } });
+  return value;
+}
+
 /* ---------- messaging ---------- */
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
@@ -133,6 +165,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         return { table: await refreshRates({ force: true }) };
       case "steam-currency":
         return { currency: await fetchSteamPriceCurrency(request.country) };
+      case "steam-app-price":
+        return { price: await fetchSteamAppPrice(request.appid, request.country) };
       default:
         return { error: "unknown message" };
     }

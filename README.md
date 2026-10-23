@@ -1,6 +1,6 @@
 # Game Currency Converter
 
-A Chrome / Brave extension that shows game prices on **Steam**, **SteamDB** and the **Epic Games Store** in **your own currency** (any of 160+), optionally including your bank's card conversion fee.
+A Chrome / Brave extension that shows game prices on **Steam**, **SteamDB**, the **Epic Games Store** and **GG.deals** in **your own currency** (any of 160+), optionally including your bank's card conversion fee.
 
 ```
 19,99€ ≈ 495 Kč          (Czechia, charged in euros, 2% bank fee)
@@ -17,7 +17,8 @@ It started as a fork of [Steam Currency Converter](https://github.com/solidet-co
 
 ## Features
 
-- **Three stores, one currency**: Steam Store and Community, SteamDB, and Epic Games Store. You pick your currency once and it applies everywhere.
+- **Four sites, one currency**: Steam Store and Community, SteamDB, Epic Games Store and GG.deals. You pick your currency once and it applies everywhere.
+- **Your real Steam price on GG.deals**: GG.deals only has some regions, so its Steam offer can be another region's price. On game and DLC pages the extension shows what Steam actually charges in your Steam region, right under GG.deals' Steam offer.
 - **Your local currency, detected privately**: on first install the extension guesses your country from your computer's time zone, with no location permission and no network request, and asks you to confirm.
 - **Any source currency**: each price is converted from the currency the store actually shows it in. Your currency and the store's currency are independent.
 - **Bank commission** (optional, default 0%): a percentage added on top of the exchange rate, if your bank charges one for foreign-currency payments.
@@ -33,9 +34,10 @@ It started as a fork of [Steam Currency Converter](https://github.com/solidet-co
 |---|---|---|
 | **Steam Store / Community** | Game, DLC and bundle pages, sales, search, wishlist, cart and estimated total, wallet, Community Market | Steam's page data and wallet. Wallet and market values get no bank commission |
 | **SteamDB** | Your region's row in the regional price table, the summary, package and bundle lists, the sales list, and all-time/2-year low labels | SteamDB's region codes. Only your region is converted, never other regions that also use "$" |
+| **GG.deals** | Current prices, prices before a discount, GG.deals' "~" estimates (after voucher and shop fee), historical lows, bundle tiers and bundle pop-ups on game, DLC, pack, deals, search, wishlist and home pages | GG.deals' selected region (US → USD, Brazil → BRL, euro countries → EUR, …); prices must be written in that currency. Fee labels, descriptions and filters are left alone |
 | **Epic Games Store** | Every element that is exactly one price: home page, product pages, editions, add-ons, bundles, browse, search, sales, wishlist, cart (items, price, sale discount, subtotal) | Epic's page data when present, otherwise the way prices are written in the page's language (in English, a bare "$" is only ever US dollars; Canadian dollars are "CA$", etc.). If it's ambiguous, nothing is converted. Reward balances and $0.00 are left alone; taxes are never invented |
 
-Not converted: the SteamDB price-history chart, and Steam's and Epic's checkout and purchase screens. The checkout is excluded on purpose, so the extension never touches payment forms.
+Not converted: the SteamDB and GG.deals price-history charts, and Steam's and Epic's checkout and purchase screens. The checkout is excluded on purpose, so the extension never touches payment forms.
 
 ## How the estimate is calculated
 
@@ -96,7 +98,8 @@ The extension has a fixed ID, so **your settings are kept**, even if you move th
 | Your currency | Detected local currency | Searchable by code, currency name or country |
 | Show [currency] only | Off | On: only the estimate, styled like the page |
 | Rounding | Automatic | Whole units (rounded up) for currencies worth under 10 US cents, otherwise decimals. Or *Round up to whole units* / *Exact* |
-| Websites | All on | Steam Store, Steam Community, SteamDB, Epic Games Store, each separately |
+| Websites | All on | Steam Store, Steam Community, SteamDB, Epic Games Store, GG.deals, each separately |
+| Show my own Steam price on GG.deals | On | Your Steam region's real price under GG.deals' Steam offer, when it differs |
 | Other extensions' prices | Off | Labels next to SteamDB / Augmented Steam extension prices |
 | Bank conversion commission | 0% | 0–100 |
 | Use my own exchange rate | Off | For one currency pair, e.g. 1 EUR = 24.10 CZK |
@@ -106,8 +109,8 @@ The extension has a fixed ID, so **your settings are kept**, even if you move th
 ## Privacy and permissions
 
 - **Permissions:** `storage` only (settings and cached rates, kept in your browser).
-- **Sites:** scripts run only on `store.steampowered.com`, `steamcommunity.com`, `steamdb.info` and `store.epicgames.com`. Login, sign-up, checkout and purchase pages are excluded.
-- **Network:** requests go only to the exchange-rate sources above (no cookies, nothing about you), plus one public Steam price lookup when you're logged out of Steam (to tell which currency Steam uses for your country).
+- **Sites:** scripts run only on `store.steampowered.com`, `steamcommunity.com`, `steamdb.info`, `store.epicgames.com` and `gg.deals`. Login, sign-up, account settings, checkout, purchase and shop-redirect pages are excluded.
+- **Network:** requests go only to the exchange-rate sources above (no cookies, nothing about you), plus Steam's public price service: once when you're logged out of Steam (to tell which currency Steam uses for your country), and on GG.deals game/DLC pages to show your own Steam price (only the game's Steam ID and your 2-letter Steam country are sent; answers are kept for an hour and forgotten when the browser closes). That GG.deals feature can be switched off.
 - **Country detection** uses only your time zone and browser language, read locally. No location permission, no IP lookup, nothing sent anywhere.
 - **No** analytics, tracking, ads, accounts or telemetry. It doesn't read logins, cookies, payment details or browsing history, and it never clicks, buys or changes anything on your account.
 
@@ -118,7 +121,7 @@ Tested with automated real-browser tests in **Chrome 155** and **Brave** (Chromi
 ## Known limitations
 
 - **Estimates only**: market rate + your commission isn't exactly your card charge.
-- **Epic Games Store and SteamDB block automated browsers**, so their support was tested against real pages saved from a normal browser (10 Epic pages: home, product, sale, add-on, bundle, browse, search, free games, wishlist, cart) plus synthetic test pages, including other currencies and locales. Live behaviour in every country and currency can't be checked first-hand. If something isn't converted, please open an issue with the page link.
+- **Epic Games Store, GG.deals and SteamDB block automated browsers**, so their support was tested against real pages saved from a normal browser (10 Epic pages: home, product, sale, add-on, bundle, browse, search, free games, wishlist, cart; 10 GG.deals pages: home, game, sale, DLC, pack, bundle pop-up, deals, search, wishlist, and a game page in another region) plus synthetic test pages, including other currencies and locales. Live behaviour in every country and currency can't be checked first-hand. If something isn't converted, please open an issue with the page link.
 - **SteamDB price-history chart** is not converted. SteamDB pages that don't show which currency they're in are left unchanged.
 - **Other-extension labels** were tested against those extensions' markup from their source code, not with live data.
 - **Steam renames its page styles every few months.** Elements that contain nothing but a price are still converted.
@@ -153,11 +156,11 @@ node scripts/generate-geo-data.js  # refresh time zone / currency tables
 Code layout:
 
 - `src/core/`: pure logic (parsing, formatting, rates, conversion, settings, regions, local-currency detection), unit-tested in Node.
-- `src/content/`: page scripts (`steam.js`, `steamdb.js`, `epic.js`, `thirdparty.js`) and shared `common.js`.
+- `src/content/`: page scripts (`steam.js`, `steamdb.js`, `epic.js`, `ggdeals.js`, `thirdparty.js`) and shared `common.js`.
 - `src/background.js`: exchange rates, first-run setup, settings migration.
 - `src/options/`: the popup / settings page.
 
-To test against real SteamDB or Epic pages without automated browsing, save pages in your browser (Ctrl+S → "Webpage, Single File") into a folder and run `SEGC_STEAMDB_SAMPLES=<folder> npm run test:browser` (SteamDB) or `SEGC_EPIC_SAMPLES=<folder> npm run test:browser` (Epic). Don't commit those files.
+To test against real SteamDB or Epic pages without automated browsing, save pages in your browser (Ctrl+S → "Webpage, Single File") into a folder and run `SEGC_STEAMDB_SAMPLES=<folder> npm run test:browser` (SteamDB) `SEGC_EPIC_SAMPLES=<folder> npm run test:browser` (Epic) or `SEGC_GGDEALS_SAMPLES=<folder> npm run test:browser` (GG.deals). Don't commit those files.
 
 ## Roadmap ideas (not in this release)
 
@@ -171,4 +174,4 @@ Based on **Steam Currency Converter** by **Solidet**: [Mahmut Sacit Meydanal (Tr
 
 Released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md).
 
-**Disclaimer:** amounts are estimates for information only and may be wrong or out of date. Check the actual price and your bank's charge before buying. Not affiliated with Valve, Steam, Epic Games or SteamDB. Product names are used only to describe compatibility.
+**Disclaimer:** amounts are estimates for information only and may be wrong or out of date. Check the actual price and your bank's charge before buying. Not affiliated with Valve, Steam, Epic Games, GG.deals or SteamDB. Product names are used only to describe compatibility.

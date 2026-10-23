@@ -102,6 +102,18 @@ module.exports = {
     await sleep(300);
     check("…and on again", (await S()).sites.epic === true);
 
+    // ---- GG.deals switch and its "my own Steam price" option
+    check("GG.deals on, with 'show my own Steam price' on by default", (await page.$eval("#site-ggdeals", (e) => e.checked)) && (await page.$eval("#ggdealsSteamPrice", (e) => e.checked)));
+    await page.click("#ggdealsSteamPrice");
+    await sleep(300);
+    check("'show my own Steam price' can be turned off on its own", (await S()).ggdealsSteamPrice === false && (await S()).sites.ggdeals === true);
+    await page.click("#ggdealsSteamPrice");
+    await page.click("#site-ggdeals");
+    await sleep(300);
+    check("GG.deals off: its Steam-price option is disabled", (await S()).sites.ggdeals === false && (await page.$eval("#ggdealsSteamPrice", (e) => e.disabled)));
+    await page.click("#site-ggdeals");
+    await sleep(300);
+
     const branding = await page.evaluate(() => [document.title, document.querySelector("h1").textContent]);
     check("branded Game Currency Converter", branding.every((t) => t === "Game Currency Converter"), branding.join(" | "));
     await page.close();

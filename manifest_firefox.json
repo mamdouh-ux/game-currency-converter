@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Game Currency Converter",
   "short_name": "Game Currency",
-  "description": "See game prices on Steam, SteamDB and Epic Games Store in your own currency, including your bank's conversion fee.",
-  "version": "3.0.0",
+  "description": "See game prices on Steam, SteamDB, Epic Games Store and GG.deals in your own currency, including your bank's conversion fee.",
+  "version": "3.1.0",
   "homepage_url": "https://github.com/mamdouh-ux/game-currency-converter",
   "permissions": [
     "storage"
@@ -111,6 +111,33 @@
         "src/data/locales.js",
         "src/content/common.js",
         "src/content/epic.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gg.deals/*"
+      ],
+      "exclude_matches": [
+        "https://gg.deals/login*",
+        "https://gg.deals/register*",
+        "https://gg.deals/settings*",
+        "https://gg.deals/*/redirect/*",
+        "https://gg.deals/redirect/*"
+      ],
+      "js": [
+        "src/core/money.js",
+        "src/core/rates.js",
+        "src/core/convert.js",
+        "src/core/settings.js",
+        "src/core/regions.js",
+        "src/data/currencies.js",
+        "src/data/locales.js",
+        "src/content/common.js",
+        "src/content/ggdeals.js"
       ],
       "css": [
         "src/content/content.css"

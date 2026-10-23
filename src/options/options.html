@@ -79,6 +79,11 @@
         <label class="check"><input type="checkbox" id="site-steamCommunity" /> <span>Steam Community <span class="muted">(market, inventory)</span></span></label>
         <label class="check"><input type="checkbox" id="site-steamdb" /> <span>SteamDB</span></label>
         <label class="check"><input type="checkbox" id="site-epic" /> <span>Epic Games Store</span></label>
+        <label class="check"><input type="checkbox" id="site-ggdeals" /> <span>GG.deals</span></label>
+        <label class="check sub-check">
+          <input type="checkbox" id="ggdealsSteamPrice" />
+          <span>Show my own Steam price on GG.deals <span class="muted">(its Steam offer may be another region's price)</span></span>
+        </label>
         <label class="check">
           <input type="checkbox" id="thirdParty" />
           <span>Also add estimates next to prices from the SteamDB and Augmented Steam extensions <span class="muted">(experimental)</span></span>
@@ -118,7 +123,7 @@
           <select id="steamdbRegion"></select>
         </label>
         <p class="hint">On SteamDB, only this region's prices are converted, e.g. Argentina uses “LATAM – U.S. Dollar”.</p>
-        <p class="hint">On Epic Games Store, each price is converted from the currency the store shows it in.</p>
+        <p class="hint">On Epic Games Store and GG.deals, each price is converted from the currency the site shows it in.</p>
         <a href="../pages/custom-currencies.html" class="small">Custom currencies (Big Mac, coffee, …) →</a>
       </details>
 
@@ -131,7 +136,7 @@
           Based on <a href="https://github.com/solidet-com/steam-currency-converter" target="_blank" rel="noopener">Steam Currency Converter</a>
           by Solidet (MIT). <a href="https://github.com/mamdouh-ux/game-currency-converter" target="_blank" rel="noopener">Source &amp; help</a>
         </p>
-        <p>Not affiliated with Valve, Epic Games or SteamDB.</p>
+        <p>Not affiliated with Valve, Epic Games, GG.deals or SteamDB.</p>
       </footer>
     </main>
     <script src="../data/currencies.js"></script>

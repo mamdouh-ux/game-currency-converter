@@ -30,7 +30,7 @@ function check(name, ok, detail = "") {
 // Fixed, fresh test rates so expected values are exact.
 const TEST_TABLE = (now) => ({
   base: "USD",
-  rates: { USD: 1, XTS: 50, CZK: 22, EUR: 0.9, GBP: 0.8, RUB: 80, TRY: 40, MXN: 18 },
+  rates: { USD: 1, XTS: 50, CZK: 22, EUR: 0.9, GBP: 0.8, RUB: 80, TRY: 40, MXN: 18, BRL: 5 },
   provider: "test",
   providerLabel: "Test rates",
   providerUpdatedAt: now - 3600e3,

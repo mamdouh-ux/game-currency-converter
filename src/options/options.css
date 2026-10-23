@@ -371,3 +371,9 @@ a {
 .advanced[open] summary {
   margin-bottom: 6px;
 }
+
+/* Option that belongs to the line above it */
+.check.sub-check {
+  margin-left: 24px;
+  font-size: 12px;
+}

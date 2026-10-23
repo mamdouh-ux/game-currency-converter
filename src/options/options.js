@@ -201,8 +201,10 @@
     $("convertedOnly").checked = settings.display === "converted";
     $("rounding").value = settings.rounding;
     document.querySelectorAll(".js-target").forEach((el) => (el.textContent = settings.targetCurrency));
-    for (const key of ["steamStore", "steamCommunity", "steamdb", "epic"]) $(`site-${key}`).checked = settings.sites[key];
+    for (const key of ["steamStore", "steamCommunity", "steamdb", "epic", "ggdeals"]) $(`site-${key}`).checked = settings.sites[key];
     $("thirdParty").checked = settings.thirdParty;
+    $("ggdealsSteamPrice").checked = settings.ggdealsSteamPrice;
+    $("ggdealsSteamPrice").disabled = !settings.sites.ggdeals;
 
     renderRate(table, source);
   }
@@ -371,10 +373,11 @@
     });
     $("convertedOnly").addEventListener("change", (e) => save({ display: e.target.checked ? "converted" : "both" }));
     $("rounding").addEventListener("change", (e) => save({ rounding: e.target.value }));
-    for (const key of ["steamStore", "steamCommunity", "steamdb", "epic"]) {
+    for (const key of ["steamStore", "steamCommunity", "steamdb", "epic", "ggdeals"]) {
       $(`site-${key}`).addEventListener("change", (e) => save({ sites: { ...settings.sites, [key]: e.target.checked } }));
     }
     $("thirdParty").addEventListener("change", (e) => save({ thirdParty: e.target.checked }));
+    $("ggdealsSteamPrice").addEventListener("change", (e) => save({ ggdealsSteamPrice: e.target.checked }));
     $("refresh").addEventListener("click", async () => {
       const btn = $("refresh");
       btn.disabled = true;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+### Added
+- **GG.deals** support: current prices, prices before a discount, GG.deals' "~" estimates (after voucher and shop fee), historical lows (marked as converted at today's rate), bundle tiers and bundle pop-ups, on game, DLC, pack, deals, search, wishlist and home pages. The page's currency comes from GG.deals' selected region, and prices must be written in that currency; on USD pages each offer is also cross-checked with GG.deals' own price number. Fee labels, descriptions, filters and tooltips are left alone. Narrow price boxes show the estimate on its own line or as a small label.
+- **Your own Steam price on GG.deals**: GG.deals has no regional price for every Steam region (for example the MENA, LATAM, CIS and South Asia U.S.-dollar regions), so its Steam offer can be another region's price. On game and DLC pages the extension asks Steam's public price service for the game's price in your Steam country (only the Steam app ID and the country are sent; cached for an hour, cleared when the browser closes) and shows it under GG.deals' Steam offer when it differs. Can be switched off in the popup.
+
 ## 3.0.0: Game Currency Converter
 
 First release of this fork, based on Steam Currency Converter 2.0.16 (upstream tag `V2.0.16`, whose manifest still said 2.0.15).

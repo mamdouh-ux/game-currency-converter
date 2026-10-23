@@ -68,3 +68,22 @@ table.table-prices td > .segc-est,
   margin-top: 0.15em;
   margin-bottom: 0.15em;
 }
+
+/* GG.deals: the user's own Steam regional price under GG.deals' Steam offer. */
+.segc-steam-own {
+  margin-top: 0.35em;
+  padding: 0.15em 0.45em;
+  border-left: 3px solid #2a6b38;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: inherit;
+  opacity: 0.95;
+  cursor: help;
+  unicode-bidi: isolate;
+}
+
+/* GG.deals narrow price boxes: the estimate goes on its own line. */
+.segc-two-line {
+  white-space: pre-line !important;
+  line-height: 1.2;
+}
