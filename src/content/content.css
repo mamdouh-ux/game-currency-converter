@@ -1,0 +1,70 @@
+/* Estimates added by Game Currency Converter. Kept small and readable on every supported store. */
+
+/* Next to prices from other extensions (optional). */
+.segc-tp {
+  margin-left: 0.4em;
+  color: #a4d007;
+  font-weight: normal;
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* Next to SteamDB prices: a solid pill so it reads on SteamDB's light and dark themes
+   (white on #2a6b38 is a 6.4:1 contrast ratio). */
+.segc-est {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: #fff;
+  background: #2a6b38;
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.segc-est.segc-block {
+  display: block;
+  width: max-content;
+  margin: 0.15em 0 0;
+}
+
+.segc-historical {
+  opacity: 0.85;
+}
+
+.segc-stale {
+  text-decoration: underline dotted;
+}
+
+/* SteamDB tables, original + estimate mode: give rows that hold two lines (price above
+   estimate) more room so they don't look crowded. Only rows with our badge are touched. */
+.segc-est.segc-block {
+  margin-top: 0.3em;
+}
+
+.table-sales tr:has(.segc-est.segc-block) > td {
+  padding-top: 0.6em;
+  padding-bottom: 0.6em;
+  line-height: 1.35;
+}
+
+table.table-prices tr:has(> td > .segc-est) > td,
+tr.package:has(.segc-est) > td,
+tr.bundle:has(.segc-est) > td,
+tr.app:has(.segc-est) > td {
+  padding-top: 0.55em;
+  padding-bottom: 0.55em;
+}
+
+/* An estimate that wraps under its price in a narrow cell gets the same gap. */
+table.table-prices td > .segc-est,
+.single-price-line .segc-est {
+  margin-top: 0.15em;
+  margin-bottom: 0.15em;
+}

@@ -92,9 +92,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (e.key === "Escape") closeBaseDropdown();
   });
 
-  const result = await chrome.storage.local.get(["currency", "targetCurrency"]);
-  const rates = result.currency?.rates || {};
-  const savedTargetCurrency = result.targetCurrency || "USD";
+  const result = await chrome.storage.local.get(["rateTable", "settings"]);
+  const rates = result.rateTable?.rates || {};
+  const savedTargetCurrency = result.settings?.targetCurrency || "USD";
   let customCurrencies = await loadCustomCurrencies();
   let editingCode = null;
 
@@ -377,12 +377,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("back-btn").addEventListener("click", () => {
     document.body.classList.add("page-exit");
-    setTimeout(() => { window.location.href = "./index.html"; }, 150);
+    setTimeout(() => { window.location.href = "../options/options.html"; }, 150);
   });
 
   document.getElementById("github-link").addEventListener("click", (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: "https://github.com/solidet-com/steam-currency-converter", active: false });
+    chrome.tabs.create({ url: "https://github.com/mamdouh-ux/game-currency-converter", active: false });
   });
 
   document.getElementById("solidet-link").addEventListener("click", (e) => {

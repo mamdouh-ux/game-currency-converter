@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: Steam store app page (synthetic)</title>
+    <meta itemprop="priceCurrency" content="USD" />
+    <script>
+      // Shape of Steam's own country hint (simplified).
+      function EnableSearchSuggestions() {}
+      EnableSearchSuggestions(null, '1', 'AR', 'Default', 'english', 'AR', '0');
+    </script>
+  </head>
+  <body>
+    <div id="header_wallet_balance">$3.00</div>
+
+    <div class="game_area_purchase_game" id="base">
+      <div class="game_purchase_price price">$10.00
+        <div class="es_regional_container"><span class="es_regional_price">₺ 99,99 (TR)</span></div>
+      </div>
+    </div>
+
+    <div class="game_area_purchase_game" id="sale">
+      <div class="discount_block">
+        <div class="discount_pct">-70%</div>
+        <div class="discount_prices">
+          <div class="discount_original_price">$20.00</div>
+          <div class="discount_final_price">$6.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game_area_purchase_game" id="free">
+      <div class="game_purchase_price price">Free To Play</div>
+    </div>
+
+    <div id="cart"><div id="cart_estimated_total">$1,000.00</div></div>
+
+    <div class="market_table_value normal_price" id="market"><span class="normal_price">$2.00 USD</span></div>
+
+    <!-- Imitation of the SteamDB browser extension's box -->
+    <a class="steamdb_prices" id="sdb-ext">
+      <div>
+        <div class="steamdb_prices_top">SteamDB lowest recorded price is <b>$4.00</b> at <b>-80%</b></div>
+        <div class="steamdb_prices_bottom">Price seen on 1 Jan 2025</div>
+      </div>
+    </a>
+
+    <!-- Imitation of Augmented Steam's IsThereAnyDeal box -->
+    <div class="itad-pricing" id="itad">
+      <a>Lowest Price</a><span class="itad-pricing__price">$8.00</span><a class="itad-pricing__main">-60% at Store X</a>
+      <a>Historical Low</a><span class="itad-pricing__price">$2.00</span><div class="itad-pricing__main">-90% at Store Y</div>
+      <a>Other</a><span class="itad-pricing__price">€9.00</span><div class="itad-pricing__main">different currency</div>
+    </div>
+
+    <!-- A price in a React component whose class name no selector knows -->
+    <div class="_9xNewObfuscatedPrice" id="unknown-class">$9.00</div>
+    <!-- Amounts inside sentences / other currencies must stay untouched -->
+    <p id="sentence">Save $5.00 when you buy the bundle.</p>
+    <div id="other-currency">9,00€</div>
+    <div id="mex-dollar">Mex$ 99.99</div>
+    <div id="real-dollar">R$ 59,97</div>
+    <textarea id="textarea">$3.00</textarea>
+
+    <div id="later"></div>
+    <script>
+      // Simulate Steam re-rendering a price and loading more prices later.
+      setTimeout(() => {
+        document.querySelector("#sale .discount_final_price").firstChild.textContent = "$7.00";
+        const p = document.createElement("div");
+        p.className = "game_purchase_price price";
+        p.id = "late-price";
+        p.textContent = "$1.00";
+        document.getElementById("later").appendChild(p);
+        const r = document.createElement("div");
+        r.className = "_7yReactPrice";
+        r.id = "late-react";
+        r.textContent = "$2.00";
+        document.getElementById("later").appendChild(r);
+      }, 700);
+      setTimeout(() => {
+        // React-style in-place text update of an already converted price.
+        document.getElementById("unknown-class").firstChild.textContent = "$8.00";
+      }, 700);
+    </script>
+  </body>
+</html>

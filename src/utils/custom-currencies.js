@@ -85,44 +85,8 @@ async function getCustomCurrencies() {
   return normalized;
 }
 
-async function syncCustomCurrencyRates() {
-  const result = await chrome.storage.local.get([
-    "currency",
-    CUSTOM_CURRENCY_STORAGE_KEY,
-    CUSTOM_CURRENCY_CODES_STORAGE_KEY,
-  ]);
-  const currentCurrency = result.currency;
-  if (!currentCurrency?.rates) {
-    return;
-  }
-
-  const rates = { ...currentCurrency.rates };
-  const customCurrencies = result[CUSTOM_CURRENCY_STORAGE_KEY] || {};
-  const previousCustomCodes = result[CUSTOM_CURRENCY_CODES_STORAGE_KEY] || [];
-  const currentCodes = Object.keys(customCurrencies);
-
-  previousCustomCodes.forEach((code) => {
-    if (!customCurrencies[code]) {
-      delete rates[code];
-    }
-  });
-
-  for (const [code, customCurrency] of Object.entries(customCurrencies)) {
-    const baseRate = rates[customCurrency.baseCurrency];
-    if (baseRate) {
-      rates[code] = baseRate / Number(customCurrency.rate);
-    }
-  }
-
-  await chrome.storage.local.set({
-    currency: { ...currentCurrency, rates },
-    [CUSTOM_CURRENCY_CODES_STORAGE_KEY]: currentCodes,
-  });
-}
-
 async function setCustomCurrencies(customCurrencies) {
   await chrome.storage.local.set({ [CUSTOM_CURRENCY_STORAGE_KEY]: customCurrencies });
-  await syncCustomCurrencyRates();
 }
 
 function isReservedCurrencyCode(code, customCurrencies = null) {

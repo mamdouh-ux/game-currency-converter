@@ -1,147 +1,174 @@
-<div align="center">
-  <h1>Steam Currency Converter</h1>
-  <p>
-    <b>Streamline Your Steam Experience: Seamless Currency Conversion</b>
-    <br/>
-    <img src="https://i.imgur.com/nR9TS8z.png" alt="Steam Currency Converter Logo"/>
-  </p>
-</div>
+# Game Currency Converter
 
-## Overview
+A Chrome / Brave extension that shows game prices on **Steam**, **SteamDB** and the **Epic Games Store** in **your own currency** (any of 160+), optionally including your bank's card conversion fee.
 
-Introducing the Steam Currency Converter Extension, an essential tool for effortless currency conversion within the Steam ecosystem. Supporting over 160 currencies, our extension ensures up-to-date accuracy, facilitating informed purchasing decisions. But what truly sets us apart are the numerous Quality of Life (QOL) features designed to enhance your Steam browsing experience seamlessly. From automatic rate updates to dynamic currency adjustments, we ensure your Steam browsing is uninterrupted by currency barriers. Experience the convenience of real-time currency conversion, tailored to your preferences, and elevate your Steam experience with ease.
+```
+19,99€ ≈ 495 Kč          (Czechia, charged in euros, 2% bank fee)
+1 299 руб. ≈ NT$ 520    (Taiwan, using a ruble-priced Steam account)
+```
 
-  <div>
-    <div style="text-align: center;">
-    <a href="https://chromewebstore.google.com/detail/steam-currency-converter/ocabaebkfcojookdnihccpcngaaigfan">
-      <img src="https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8khYWPJUsQceQkhXSlv1/UV4C4ybeBTsZt43U4xis.png" alt="Steam Currency Converter" style="margin-right: 10px;">
-    </a>
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/steam-currency-converter">
-      <img src="https://raw.githubusercontent.com/IsThereAnyDeal/AugmentedSteam/develop/badges/firefox.png" alt="Steam Currency Converter">
-    </a>
-  </div>
-</div>
+Steam or Epic may charge you in a different currency from the one you think in. For example, Czechia is charged in euros, and many countries in the Middle East, Latin America and South Asia in U.S. dollars. This extension shows the estimated amount in your currency right next to every price.
+
+It started as a fork of [Steam Currency Converter](https://github.com/solidet-com/steam-currency-converter) by Solidet (MIT licence); see [Credits](#credits-and-licence).
+
+| First run | Settings |
+|---|---|
+| ![First-run setup](docs/images/setup.png) | ![Settings](docs/images/settings.png) |
 
 ## Features
 
-- [**Comprehensive Currency Conversion**](#comprehensive-currency-conversion)
-- [**Real-Time Target Currency Adjustment**](#real-time-target-currency-adjustment)
-- [**Automatic Currency Detection**](#automatic-currency-detection)
-- [**On-the-Fly Currency Conversion (Shift + Alt + Q)**](#on-the-fly-currency-conversion)
-- [**Custom Rate Adjustment for Additional Fees**](#custom-rate-adjustment-for-additional-fees)
-- [**Compatibility with Other Steam Extensions**](#compatibility-with-other-steam-extensions)
-- [**Available on Chrome and Firefox**](#available-on-chrome-and-firefox)
-- [**Wide Compatibility**](#wide-compatibility)
+- **Three stores, one currency**: Steam Store and Community, SteamDB, and Epic Games Store. You pick your currency once and it applies everywhere.
+- **Your local currency, detected privately**: on first install the extension guesses your country from your computer's time zone, with no location permission and no network request, and asks you to confirm.
+- **Any source currency**: each price is converted from the currency the store actually shows it in. Your currency and the store's currency are independent.
+- **Bank commission** (optional, default 0%): a percentage added on top of the exchange rate, if your bank charges one for foreign-currency payments.
+- **Automatic exchange rates**: refreshed every 6 hours from free public sources, with the source and age shown. You can also enter your own rate.
+- **"Show [currency] only"**: off shows `19,99€ ≈ 495 Kč`; on replaces each price with just the estimate, styled like the page. Hover any price for the original and the full calculation.
+- **Sensible rounding**: by default, whole units for low-value currencies (JPY, INR, CZK…, always rounded up) and normal decimals for others (EUR, GBP, CHF…).
+- **Per-site switches**, **Alt+Shift+Q** to turn conversion on or off, and **custom currencies** (Big Mac, coffee…).
+- **Other extensions (optional, off by default)**: small labels next to prices shown by the SteamDB and Augmented Steam extensions.
 
-<h3 id="comprehensive-currency-conversion">Comprehensive Currency Conversion</h3>
+## Supported stores
 
-Convert seamlessly between all currencies supported by Steam to over 160 global currencies with ease. Whether you're browsing from the United States, Japan, or anywhere else in the world, our extension ensures that you can convert prices to your preferred currency effortlessly, expanding your purchasing options and enhancing your gaming experience.
+| Store | What is converted | How the price's currency is known |
+|---|---|---|
+| **Steam Store / Community** | Game, DLC and bundle pages, sales, search, wishlist, cart and estimated total, wallet, Community Market | Steam's page data and wallet. Wallet and market values get no bank commission |
+| **SteamDB** | Your region's row in the regional price table, the summary, package and bundle lists, the sales list, and all-time/2-year low labels | SteamDB's region codes. Only your region is converted, never other regions that also use "$" |
+| **Epic Games Store** | Every element that is exactly one price: home page, product pages, editions, add-ons, bundles, browse, search, sales, wishlist, cart (items, price, sale discount, subtotal) | Epic's page data when present, otherwise the way prices are written in the page's language (in English, a bare "$" is only ever US dollars; Canadian dollars are "CA$", etc.). If it's ambiguous, nothing is converted. Reward balances and $0.00 are left alone; taxes are never invented |
 
-<h3 id="real-time-target-currency-adjustment">Real-Time Target Currency Adjustment</h3>
+Not converted: the SteamDB price-history chart, and Steam's and Epic's checkout and purchase screens. The checkout is excluded on purpose, so the extension never touches payment forms.
 
-Modify your target currency in real time according to your preferences with our extension. Whether you're exploring different regions of the Steam store or simply adjusting your currency preferences, our tool empowers you to change your target currency instantly, ensuring flexibility and convenience throughout your browsing experience.
+## How the estimate is calculated
 
-<h3 id="automatic-currency-detection">Automatic Currency Detection</h3>
+```
+Estimate = price × exchange rate × (1 + commission% / 100)
+```
 
-Experience effortless currency conversion with automatic detection based on your location. For example, if you're browsing from Denmark, the extension will seamlessly set the base store price to Euro and the target currency to DKK, ensuring a tailored browsing experience without manual intervention. Moreover, if your location changes, the extension intelligently detects this meanwhile maintaining your preferred target currency choice, further enhancing the seamlessness of your browsing experience.
-<img src="https://i.imgur.com/ryZWf1z.png" alt="Steam Store in DKK"/>
+Example: Steam shows `19,99€`, the market rate is 24.27 CZK per EUR, and your bank adds 2%: `19.99 × 24.27 × 1.02 = 494.8`, shown as **495 Kč**.
 
-<h3 id="on-the-fly-currency-conversion">On-the-Fly Currency Conversion</h3>
+- **Exchange rate** is the *market reference rate* (mid-market) from the rate source. Banks sell currency at their own rate, usually a bit worse.
+- **Commission** is an extra percentage your bank may add for paying in a foreign currency. It is added once. It is not added to Steam Wallet balances, Community Market values or Epic reward amounts, which are not card charges.
+- **Own rate**: if you know your bank's actual selling rate, enter it under *Bank fees*. Then set the commission to 0 if that rate already includes the bank's markup, so the fee isn't counted twice.
+- **Estimates only**: the actual charge on your statement can differ.
+- **Historical prices** (lowest recorded, all-time low, 2-year low) are converted at **today's** rate and marked `*`.
 
-Switch seamlessly between original prices and converted currencies with the toggle feature available directly on the extension's dropdown menu. Additionally, streamline your browsing experience with the convenient keybind of `SHIFT+ALT+Q`, allowing for quick and effortless toggling while navigating the Steam store.
+If no valid rate is available (no internet, all sources down, or the cached rate is more than 30 days old), **prices are left unchanged** rather than showing a wrong number. Rates older than 3 days are still used but flagged as stale in the popup and in every tooltip.
 
-<h3 id="custom-rate-adjustment-for-additional-fees">Custom Rate Adjustment for Additional Fees</h3>
+### Exchange-rate sources
 
-Tailor your converted prices to accommodate extra rates such as bank fees or government taxes with our extension's custom rate adjustment feature. Add a percentage to the converted price on the fly, ensuring that your final purchase reflects any additional charges seamlessly. This empowers you to make more informed decisions and budget effectively for your gaming purchases.
+Tried in order. The first one that has your currencies is used:
 
-<img  src="https://i.imgur.com/pEYOUFM.png"  alt="Extra Rate"/>
+1. [ExchangeRate-API](https://www.exchangerate-api.com) open access (daily, attribution shown in the popup)
+2. [fawazahmed0 currency-api](https://github.com/fawazahmed0/exchange-api) (daily, public domain), with a jsDelivr fallback
+3. [Frankfurter](https://frankfurter.dev) (European Central Bank rates; fewer currencies)
 
-<h3 id="compatibility-with-other-steam-extensions">Compatibility with Other Steam Extensions</h3>
+## Your currency
 
-Steam Currency Converter seamlessly integrates with other Steam extensions such as Augmented Steam and SteamDB extensions, ensuring a smooth experience for power users.
+**On first install** the extension guesses your country and currency:
 
-<h3 id="available-on-chrome-and-firefox">Available on Chrome and Firefox</h3>
+- **Primary signal: your computer's time zone.** It's set by your operating system for where you live, and a VPN doesn't change it.
+- **Supporting signal: the region in your browser language** (e.g. `cs-CZ`). It never overrides the time zone, because many people use `en-US` wherever they live.
+- **Not used:** Steam or Epic account countries and IP addresses, because they follow accounts and VPNs rather than where you live.
 
-Install the extension on your preferred browser, whether it's Chrome or Firefox, and enjoy the same great features on both platforms.
+The setup card shows the guess, explains it, and asks you to keep it or choose another currency. If the signals disagree, it says so. If there's no usable signal (e.g. a UTC time zone), it asks you to choose and shows US dollars until you do.
 
-<h3 id="wide-compatibility">Wide Compatibility</h3>
+**After that, your currency only changes when you change it**: not when you use a VPN, travel, change networks, visit a store in another currency, or change your browser language. *Use my local currency* in the popup re-runs the detection on request.
 
-This extension supports almost every section of Steam where games are the main priority, providing a comprehensive experience for users.
+The time-zone and currency tables come from the IANA time zone database and Unicode CLDR (`scripts/generate-geo-data.js`).
 
-<p  align="center">
+## Install (Chrome or Brave on Windows)
 
-<img  src="https://i.imgur.com/IDjeI1n.png"  alt="Wide Compatibility Feature"/>
+1. Download `game-currency-converter-<version>-chrome.zip` from the [latest release](https://github.com/mamdouh-ux/game-currency-converter/releases/latest).
+2. Extract it to a folder you will keep, for example `C:\Users\<you>\Extensions\game-currency-converter`.
+3. Open `chrome://extensions` (Brave: `brave://extensions`), turn on **Developer mode**, click **Load unpacked**, and select the extracted folder (the one containing `manifest.json`).
+4. Confirm or change your currency on the setup page that opens, then pin the extension (puzzle-piece icon → pin).
 
-</p>
+### Updating
 
-## Screenshots
+1. Extract the new ZIP **over the same folder**, replacing the files.
+2. On `chrome://extensions`, click **reload** ↻ on the extension card, then reload open store tabs.
 
-<img  src="https://i.imgur.com/dn5urNP.png"  alt="Wide Compatibility Feature"/>
+The extension has a fixed ID, so **your settings are kept**, even if you move the folder or load it from a new one, and the setup screen doesn't appear again.
 
-<img  src="https://i.imgur.com/3Lcm5O6.png"  alt="Compatibility Feature"/>
+## Settings
 
-<img  src="https://i.imgur.com/ZjUnJE6.png"  alt="Compatibility Feature"/>
+| Setting | Default (new install) | Notes |
+|---|---|---|
+| Your currency | Detected local currency | Searchable by code, currency name or country |
+| Show [currency] only | Off | On: only the estimate, styled like the page |
+| Rounding | Automatic | Whole units (rounded up) for currencies worth under 10 US cents, otherwise decimals. Or *Round up to whole units* / *Exact* |
+| Websites | All on | Steam Store, Steam Community, SteamDB, Epic Games Store, each separately |
+| Other extensions' prices | Off | Labels next to SteamDB / Augmented Steam extension prices |
+| Bank conversion commission | 0% | 0–100 |
+| Use my own exchange rate | Off | For one currency pair, e.g. 1 EUR = 24.10 CZK |
+| Advanced: Steam charges me in | Automatic | Detected from Steam pages |
+| Advanced: My SteamDB price region | Automatic | The region Steam reports for you, else the one for your country (e.g. Argentina → LATAM – U.S. Dollar) |
 
+## Privacy and permissions
 
-## Installing From Web Stores
+- **Permissions:** `storage` only (settings and cached rates, kept in your browser).
+- **Sites:** scripts run only on `store.steampowered.com`, `steamcommunity.com`, `steamdb.info` and `store.epicgames.com`. Login, sign-up, checkout and purchase pages are excluded.
+- **Network:** requests go only to the exchange-rate sources above (no cookies, nothing about you), plus one public Steam price lookup when you're logged out of Steam (to tell which currency Steam uses for your country).
+- **Country detection** uses only your time zone and browser language, read locally. No location permission, no IP lookup, nothing sent anywhere.
+- **No** analytics, tracking, ads, accounts or telemetry. It doesn't read logins, cookies, payment details or browsing history, and it never clicks, buys or changes anything on your account.
 
-### **Chrome**
+## Browser compatibility
 
-1. Visit the Extension Page [Chrome Web Store](https://chromewebstore.google.com/detail/steam-currency-converter/ocabaebkfcojookdnihccpcngaaigfan).
+Tested with automated real-browser tests in **Chrome 155** and **Brave** (Chromium 155) on Windows 11. Other Chromium browsers (Edge, Opera, Vivaldi) should work the same way but are not tested. A Firefox package is built but not tested.
 
-2. Click "Add to Chrome" to install.
+## Known limitations
 
-### **Firefox**
+- **Estimates only**: market rate + your commission isn't exactly your card charge.
+- **Epic Games Store and SteamDB block automated browsers**, so their support was tested against real pages saved from a normal browser (10 Epic pages: home, product, sale, add-on, bundle, browse, search, free games, wishlist, cart) plus synthetic test pages, including other currencies and locales. Live behaviour in every country and currency can't be checked first-hand. If something isn't converted, please open an issue with the page link.
+- **SteamDB price-history chart** is not converted. SteamDB pages that don't show which currency they're in are left unchanged.
+- **Other-extension labels** were tested against those extensions' markup from their source code, not with live data.
+- **Steam renames its page styles every few months.** Elements that contain nothing but a price are still converted.
+- **Steam client (Millennium/Extendium), Epic Games Launcher and Firefox** are not supported or tested.
+- **VPN** ([upstream #7](https://github.com/solidet-com/steam-currency-converter/issues/7)): when logged in, Steam keeps charging in your account's region and the extension follows what Steam shows. Your own currency is never changed by a VPN.
 
-1. Visit the Extension Page [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/steam-currency-converter/).
+## Troubleshooting
 
-2. Click "Add to Firefox" to install.
+| Problem | Fix |
+|---|---|
+| Prices aren't converted | Open the popup. A red message there explains why (no rate yet, rate too old, no rate for your currency). Press **Refresh** or set your own rate, and check the store's switch under *Websites* |
+| Wrong currency on first run | Choose yours in the popup. It's never changed again unless you change it |
+| Epic prices not converted | Reload the page. If they still aren't converted, the page's currency couldn't be identified for certain (e.g. prices in two currencies), so the extension doesn't guess: please report the page |
+| Nothing on SteamDB's summary or lists | Pick your region (e.g. *LATAM - U.S. Dollar*) in SteamDB's currency picker, or set *My SteamDB price region* under *Advanced* |
+| Want to see how an amount was calculated | Hover it: rate, source, date and commission are listed |
 
-3. Load the Extension and Grant the Permissions From 'Manage Extension' Tab.
+## Development
 
-## Installing Manually
+Requirements: Node.js 20+ and Chrome or Brave. No build step is needed to run it: load the repository folder with **Load unpacked**.
 
-### **Chrome and Other Chromium Based Browsers**
+```bash
+npm install              # one dev dependency: puppeteer-core (drives your installed Chrome)
+npm test                 # unit tests
+npm run test:browser     # real-browser tests on offline fixtures, throwaway profile
+node test/browser/run.js --live                  # also live Steam pages
+node test/browser/run.js --live --browser=brave  # same in Brave
+npm run build            # dist/*.zip for Chrome/Brave and Firefox, plus dist/unpacked
+node scripts/render-icons.js       # icons from src/assets/icon.svg
+node scripts/generate-geo-data.js  # refresh time zone / currency tables
+```
 
-1. Download the Latest Chrome Release From [Releases](https://github.com/Solidet-com/steam-currency-converter/releases)
+Code layout:
 
-2. Go to the extensions page: `chrome://extensions`
+- `src/core/`: pure logic (parsing, formatting, rates, conversion, settings, regions, local-currency detection), unit-tested in Node.
+- `src/content/`: page scripts (`steam.js`, `steamdb.js`, `epic.js`, `thirdparty.js`) and shared `common.js`.
+- `src/background.js`: exchange rates, first-run setup, settings migration.
+- `src/options/`: the popup / settings page.
 
-3. Drop the Zip file
+To test against real SteamDB or Epic pages without automated browsing, save pages in your browser (Ctrl+S → "Webpage, Single File") into a folder and run `SEGC_STEAMDB_SAMPLES=<folder> npm run test:browser` (SteamDB) or `SEGC_EPIC_SAMPLES=<folder> npm run test:browser` (Epic). Don't commit those files.
 
-### **Firefox**
+## Roadmap ideas (not in this release)
 
-1. Download the Latest Firefox Release From [Releases](https://github.com/Solidet-com/steam-currency-converter/releases)
+Price alerts in your currency, multiple card/bank profiles, recording actual bank charges to calibrate estimates, a checkout cost breakdown, and translations of the extension's own interface.
 
-2. Go to the following url: `about:debugging`
+See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
-3. Click on This Firefox and Click on Load Temporary Extension
+## Credits and licence
 
-4. Load the Extension and Grant the Permissions From 'Manage Extension' Tab.
+Based on **Steam Currency Converter** by **Solidet**: [Mahmut Sacit Meydanal (Trsnaqe)](https://github.com/Trsnaqe), [Fudayl Çavuş](https://github.com/fudaylcavus) and contributors. Their history is preserved in this repository.
 
-## Contributing
+Released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md).
 
-Join us in improving Steam browsing experience for the community. Whether you're a developer, designer, or a steam user, your contributions are invaluable. Refer to our [CONTRIBUTING.md](CONTRIBUTING.md) for guidance.
-
-## Issues
-
-Encountered a problem or have a suggestion? Please [report it on GitHub](https://github.com/Solidet-com/steam-currency-converter/issues/new) in the "New Issue" section.`
-
-## License
-
-The Steam Currency Converter is an open-source project available under the [MIT License](LICENSE). Your feedback and contributions drive improvement.
-
-## Disclaimer:
-
-This currency extension has been developed to provide users with information about prices. While we strive for accuracy, we cannot guarantee that the displayed prices are always up-to-date or error-free. Users are advised to verify prices independently before making any financial decisions. Any reliance on the information provided by this extension is at the user's own risk. We disclaim any liability for any loss, damage, or inconvenience caused as a result of using this extension. By using this extension, you agree that any consequences arising from its use are your sole responsibility.
-
-## Contact
-
-> Developers: [_Fudayl Çavuş_](https://github.com/fudaylcavus) |
-> [_Trsnaqe_](https://github.com/Trsnaqe)
-
-Questions, support, or feedback? Reach out through these channels:
-
-- Email: mail@solidet.com
-
-- [Buy Me a Coffee](https://www.buymeacoffee.com/trsnaqe)
+**Disclaimer:** amounts are estimates for information only and may be wrong or out of date. Check the actual price and your bank's charge before buying. Not affiliated with Valve, Steam, Epic Games or SteamDB. Product names are used only to describe compatibility.

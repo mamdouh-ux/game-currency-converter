@@ -1,0 +1,16 @@
+{
+  "name": "game-currency-converter",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Browser extension: See game prices on Steam, SteamDB and Epic Games Store in your own currency, including your bank's conversion fee.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:browser": "node test/browser/run.js",
+    "build": "node scripts/build.js",
+    "test:upgrade": "node test/browser/upgrade.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: SteamDB app page (synthetic, structure only)</title>
+  </head>
+  <body class="page-apps">
+    <!-- Currency picker: the selected currency has .btn-primary -->
+    <div class="prices-header">
+      <button class="btn btn-outline" id="js-currency-selector-btn"><span class="single-price-name">LATAM - U.S. Dollar</span></button>
+    </div>
+    <div id="js-currency-selector">
+      <button class="btn btn-outline" data-cc="us">U.S. Dollar</button>
+      <button class="btn btn-primary" data-cc="ar">LATAM - U.S. Dollar</button>
+      <button class="btn btn-outline" data-cc="tr">MENA - U.S. Dollar</button>
+    </div>
+
+    <div class="single-price-block" id="summary">
+      <div class="single-price-line"><b>Current Price</b> <span><span class="price-discount">-70%</span>$13.50</span></div>
+      <div class="single-price-line"><b>Lowest Recorded Price</b> <span><span class="price-discount">-70%</span>$13.50</span> <small class="muted">18 June 2026</small></div>
+    </div>
+
+    <table class="table table-fixed table-prices" id="regional">
+      <thead><tr><th>Currency</th><th>Current Price</th><th>Converted Price</th><th>Lowest Recorded Price</th></tr></thead>
+      <tbody>
+        <tr class="table-prices-current" id="row-mine">
+          <td class="price-line" data-cc="ar">LATAM - U.S. Dollar</td>
+          <td><span class="price-discount">-70%</span>$13.50</td>
+          <td class="muted" data-sort="1350">$13.50</td>
+          <td data-sort="1350">$13.50</td>
+          <td class="muted" title="18 June 2026"><span class="price-discount">-70%</span>$13.50</td>
+        </tr>
+        <tr id="row-other-usd">
+          <td class="price-line" data-cc="tr">MENA - U.S. Dollar</td>
+          <td><span class="price-discount">-70%</span>$13.50</td>
+          <td data-sort="1350">$13.50</td>
+          <td data-sort="1350">$13.50</td>
+          <td class="muted" title="18 June 2026"><span class="price-discount">-70%</span>$13.50</td>
+        </tr>
+        <tr id="row-us">
+          <td class="price-line" data-cc="us">U.S. Dollar</td>
+          <td><span class="price-discount">-70%</span>$18.00</td>
+          <td data-sort="1800">$18.00</td>
+          <td class="price-discount">+33.36%</td>
+          <td data-sort="1800">$18.00</td>
+          <td class="muted" title="18 June 2026"><span class="price-discount">-70%</span>$18.00</td>
+        </tr>
+        <tr id="row-brl">
+          <td class="price-line" data-cc="br">Brazilian Real</td>
+          <td><span class="price-discount">-70%</span>R$ 59,97</td>
+          <td data-sort="1186">$11.86</td>
+          <td class="price-discount">-12.01%</td>
+          <td data-sort="1186">$11.86</td>
+          <td class="muted" title="18 June 2026"><span class="price-discount">-70%</span>R$ 59,97</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="table table-bordered" id="packages">
+      <tbody>
+        <tr class="package" id="pkg-ok">
+          <td><a href="/sub/1/">1</a></td><td>Game</td>
+          <td data-sort="1350"><span class="price-initial">$45.00</span>$13.50 at <span class="price-discount">-70%</span></td>
+        </tr>
+        <tr class="package" id="pkg-mismatch">
+          <td><a href="/sub/2/">2</a></td><td>Game (cents disagree)</td>
+          <td data-sort="999">$13.50 at <span class="price-discount">-70%</span></td>
+        </tr>
+        <tr class="package" id="pkg-billing">
+          <td><a href="/sub/3/">3</a></td><td>Key</td><td>CD Key</td><td data-sort="1791910805">13 October 2026</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p id="prose">SteamDB tracked $13.50 as the price in an article sentence.</p>
+  </body>
+</html>

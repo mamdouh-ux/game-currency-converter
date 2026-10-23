@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game Currency Converter</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <img src="../assets/icons/icon48.png" alt="" width="28" height="28" />
+        <div class="top-title">
+          <h1>Game Currency Converter</h1>
+          <span class="muted small" id="version"></span>
+        </div>
+        <label class="switch" title="Turn conversion on or off (Alt+Shift+Q)">
+          <input type="checkbox" id="enabled" role="switch" />
+          <span class="slider" aria-hidden="true"></span>
+          <span class="sr-only">Convert prices</span>
+        </label>
+      </header>
+
+      <!-- First-run setup: shown until the user keeps or changes the guessed currency. -->
+      <section class="card setup" id="setup" hidden aria-labelledby="setup-title">
+        <h2 id="setup-title" class="setup-title">Welcome! Which currency should prices be shown in?</h2>
+        <p id="setup-text"></p>
+        <div class="setup-actions">
+          <button type="button" class="btn primary" id="setup-keep"></button>
+          <button type="button" class="btn" id="setup-change">Choose another currency</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="currency-title">
+        <h2 id="currency-title">Your currency</h2>
+        <div class="picker">
+          <label for="currency-search" class="sr-only">Search currencies</label>
+          <input type="search" id="currency-search" placeholder="Search: code, name or country (e.g. yen)" autocomplete="off" spellcheck="false" />
+          <label for="targetCurrency" class="sr-only">Show prices in</label>
+          <select id="targetCurrency"></select>
+        </div>
+        <p class="hint" id="local-hint"></p>
+
+        <div class="rate" aria-live="polite">
+          <div class="rate-main" id="rate-main">Loading exchange rate…</div>
+          <div class="rate-sub" id="rate-sub"></div>
+          <div class="rate-meta">
+            <span id="rate-meta"></span>
+            <button type="button" class="link-btn" id="refresh">Refresh</button>
+          </div>
+          <div class="rate-warn" id="rate-warn" hidden></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="display-title">
+        <h2 id="display-title" class="sr-only">Display</h2>
+        <div class="toggle-row">
+          <label for="convertedOnly" class="toggle-label">Show <span class="js-target">USD</span> only</label>
+          <label class="switch">
+            <input type="checkbox" id="convertedOnly" role="switch" aria-describedby="display-hint" />
+            <span class="slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="hint" id="display-hint" aria-live="polite"></p>
+        <label class="field">
+          <span>Rounding</span>
+          <select id="rounding">
+            <option value="auto">Automatic</option>
+            <option value="whole">Round up to whole units</option>
+            <option value="exact">Exact (with decimals)</option>
+          </select>
+        </label>
+        <p class="hint" id="rounding-hint"></p>
+      </section>
+
+      <section class="card" aria-labelledby="sites-title">
+        <h2 id="sites-title">Websites</h2>
+        <label class="check"><input type="checkbox" id="site-steamStore" /> <span>Steam Store</span></label>
+        <label class="check"><input type="checkbox" id="site-steamCommunity" /> <span>Steam Community <span class="muted">(market, inventory)</span></span></label>
+        <label class="check"><input type="checkbox" id="site-steamdb" /> <span>SteamDB</span></label>
+        <label class="check"><input type="checkbox" id="site-epic" /> <span>Epic Games Store</span></label>
+        <label class="check">
+          <input type="checkbox" id="thirdParty" />
+          <span>Also add estimates next to prices from the SteamDB and Augmented Steam extensions <span class="muted">(experimental)</span></span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="fees-title">
+        <h2 id="fees-title">Bank fees</h2>
+        <label class="field">
+          <span>Bank conversion commission</span>
+          <span class="input-suffix"><input type="number" id="commissionPct" min="0" max="100" step="0.1" inputmode="decimal" /><span>%</span></span>
+        </label>
+        <p class="hint">Some banks add a fee when you pay in a foreign currency (often 0–5%). It is added on top of the exchange rate. Leave at 0 if yours doesn't.</p>
+        <label class="check">
+          <input type="checkbox" id="manualEnabled" />
+          <span>Use my own exchange rate</span>
+        </label>
+        <div class="manual" id="manual-row">
+          <span>1</span>
+          <select id="manualFrom" aria-label="From currency"></select>
+          <span>=</span>
+          <input type="number" id="manualValue" min="0" step="any" inputmode="decimal" aria-label="Rate" placeholder="e.g. 0.92" />
+          <span class="js-target">USD</span>
+        </div>
+        <p class="hint">For your bank's actual selling rate. The commission above is still added, so set it to 0 if your rate already includes the bank's markup.</p>
+      </section>
+
+      <details class="card advanced" id="advanced">
+        <summary>Advanced</summary>
+        <label class="field">
+          <span>Steam charges me in</span>
+          <select id="sourceCurrency"></select>
+        </label>
+        <p class="hint" id="detected-hint"></p>
+        <label class="field">
+          <span>My SteamDB price region</span>
+          <select id="steamdbRegion"></select>
+        </label>
+        <p class="hint">On SteamDB, only this region's prices are converted, e.g. Argentina uses “LATAM – U.S. Dollar”.</p>
+        <p class="hint">On Epic Games Store, each price is converted from the currency the store shows it in.</p>
+        <a href="../pages/custom-currencies.html" class="small">Custom currencies (Big Mac, coffee, …) →</a>
+      </details>
+
+      <p class="saved" id="saved" role="status" aria-live="polite"></p>
+
+      <footer class="foot small muted">
+        <p>All amounts are estimates. Your bank's actual charge may differ.</p>
+        <p id="attribution"></p>
+        <p>
+          Based on <a href="https://github.com/solidet-com/steam-currency-converter" target="_blank" rel="noopener">Steam Currency Converter</a>
+          by Solidet (MIT). <a href="https://github.com/mamdouh-ux/game-currency-converter" target="_blank" rel="noopener">Source &amp; help</a>
+        </p>
+        <p>Not affiliated with Valve, Epic Games or SteamDB.</p>
+      </footer>
+    </main>
+    <script src="../data/currencies.js"></script>
+    <script src="../data/locales.js"></script>
+    <script src="../core/money.js"></script>
+    <script src="../core/rates.js"></script>
+    <script src="../core/convert.js"></script>
+    <script src="../core/settings.js"></script>
+    <script src="../core/regions.js"></script>
+    <script src="../core/geo-data.js"></script>
+    <script src="../core/locale-detect.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

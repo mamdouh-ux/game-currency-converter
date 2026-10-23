@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: Epic Games Store product page (synthetic, structure only)</title>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Product","name":"Fixture Game","offers":[{"@type":"Offer","price":"19.99","priceCurrency":"USD"}]}
+    </script>
+    <script>
+      window.__STATE__ = {"offer":{"price":{"totalPrice":{"currencyCode":"USD","discountPrice":1999,"originalPrice":3999}}}};
+    </script>
+    <style>.was { text-decoration: line-through; }</style>
+  </head>
+  <body>
+    <main>
+      <h1>Fixture Game</h1>
+      <div aria-label="Rating">4.5</div>
+      <div id="reviews">12,345 ratings</div>
+
+      <aside id="purchase">
+        <span class="badge">-50%</span>
+        <span class="was" id="was">$39.99</span>
+        <span id="now">$19.99</span>
+        <button>Buy now</button>
+        <div id="reward">Earn 5% back in Epic Rewards: <span id="reward-amount">$1.00</span></div>
+      </aside>
+
+      <section id="editions">
+        <div class="edition"><span>Standard Edition</span><span id="ed1">$19.99</span></div>
+        <div class="edition"><span>Deluxe Edition</span><s><span id="ed2-was">$59.99</span></s><span id="ed2">$29.99</span></div>
+      </section>
+
+      <section id="addons">
+        <div class="addon"><span>Expansion Pass</span><span id="dlc">$9.99</span></div>
+        <div class="addon"><span>Soundtrack</span><span id="free">Free</span></div>
+        <div class="addon"><span>Bonus Pack</span><span id="owned">Owned</span></div>
+      </section>
+
+      <p id="sentence">Save $20.00 when you buy the bundle.</p>
+      <p id="id">Product ID 1999</p>
+      <div id="later"></div>
+    </main>
+    <script>
+      // Epic is a single-page app: prices appear late and are re-rendered.
+      setTimeout(() => {
+        const card = document.createElement("div");
+        card.innerHTML = '<span id="late">$4.99</span>';
+        document.getElementById("later").appendChild(card);
+      }, 600);
+      setTimeout(() => {
+        document.getElementById("now").firstChild.textContent = "$17.99";
+      }, 900);
+    </script>
+  </body>
+</html>

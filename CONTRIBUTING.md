@@ -1,63 +1,54 @@
-# Contributing to Steam Currency Converter
+# Contributing to Game Currency Converter
 
-Thank you for considering contributing to the Steam Currency Converter! Your contributions help improve the tool for everyone. Here are some guidelines to help you get started:
+Bug reports and pull requests are welcome.
 
-## Reporting Issues
+## Reporting issues
 
-If you encounter a bug or have a feature request, your input is valuable! Please open an issue on our GitHub repository. Before creating a new issue, take a moment to check if a similar one already exists. This helps us keep discussions focused and avoid duplication.
+Open an issue at https://github.com/mamdouh-ux/game-currency-converter/issues and include:
 
-## Making Pull Requests
+- the page URL where a price is wrong or not converted,
+- what you expected and what you saw (a screenshot helps),
+- the settings from the popup (target currency, Steam currency, SteamDB region, commission),
+- your browser and its version.
 
-We welcome your code contributions! To streamline the process, follow these steps:
+Please check existing issues first.
 
-1. Fork the repository and create a new branch for your changes.
-2. Write clear commit messages, explaining the purpose of your changes. Clear communication makes it easier for reviewers to understand and assess your contributions.
+## Pull requests
 
-3. Submit a pull request to the `main` branch. We'll review your changes promptly.
+1. Fork the repository and create a branch.
+2. Keep changes focused, and explain the reason in the commit message.
+3. Run the tests before opening the pull request:
 
-## Currency Formatting Specific Pull Requests
+   ```bash
+   npm install
+   npm test
+   npm run test:browser
+   ```
 
-For currency formatting specific pull requests, please provide the source of the formatting for the given currency. Add the formatting details for the currency in `src/data/locales.js` under `CURRENCY_INFORMATIONS`. For example:
+4. Add a test for any bug you fix (unit test in `test/unit/`, or a browser check in `test/browser/suites/` with a synthetic fixture in `test/fixtures/`). Fixtures must be written by hand to mimic a page's structure; don't commit pages copied from Steam or SteamDB.
+
+## Currency formats
+
+Steam-style formats live in `src/data/locales.js` (`BASE_CURRENCIES` / `CURRENCY_INFORMATIONS`). Please link a source for the format you add, for example:
 
 ```javascript
-const CURRENCY_INFORMATIONS = [
-  ...BASE_CURRENCIES,
-  {
-    id: 42,
-    abbr: "DKK",
-    symbol: "kr",
-    hint: "Danish Krone",
-    multiplier: 100,
-    unit: 1,
-    format: {
-      places: 2,
-      hidePlacesWhenZero: false,
-      symbolFormat: " kr",
-      thousand: ".",
-      decimal: ",",
-      right: true,
-    },
-  },
-  // Add your new currency formatting here
-];
+{
+  id: 42,
+  abbr: "DKK",
+  symbol: "kr",
+  hint: "Danish Krone",
+  multiplier: 100,
+  unit: 1,
+  format: { places: 2, hidePlacesWhenZero: false, symbolFormat: " kr", thousand: ".", decimal: ",", right: true },
+},
 ```
 
-By providing the source of the formatting, you help us maintain transparency and ensure accurate implementation.
+Currencies without an entry are formatted with their ISO code (`CZK 1,234.56`).
 
-## Troubleshooting Base Currency Conversion
+## Steam selectors
 
-If a listed base currency doesn't seem to be working or if the conversion to the target price fails, it might be due to our regular expression (regex) not correctly matching the price.
+Steam renames some CSS classes every few months. Known price selectors are in `src/data/selectors.js`. When adding one, also check whether the generic "element contains exactly one price" fallback in `src/content/steam.js` already covers it.
 
-If you encounter this issue, you can do either of the following:
+## Origin
 
-1. **Open an Issue:** If you're not familiar with technical changes or regex, you can open an issue on our GitHub repository. Describe the problem you're facing, including the base currency that's not working and any relevant details. This helps us investigate and resolve the issue efficiently.
-
-2. **Update the Regex:** If you have the technical skills and knowledge of regular expressions, you can update the regex in `src/utils/parsers.js`. By improving the regex pattern, you can help ensure accurate matching of prices for the affected base currency.
-
-We appreciate your assistance in troubleshooting and improving the currency conversion tool!
-
-## Contact
-
-For questions, support, or any clarifications, feel free to reach out to us on [GitHub Discussions](https://github.com/Solidet-com/steam-currency-converter/discussions) or via email at trsnaqe@gmail.com.
-
-We appreciate your contributions and look forward to working with you!
+This project is a fork of [Steam Currency Converter](https://github.com/solidet-com/steam-currency-converter) by Solidet. Contributions to the original project are credited in the git history.

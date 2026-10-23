@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Steam Currency Converter",
-  "description": "Seamlessly Convert Steam Prices to Local Currency!",
-  "version": "2.0.15",
+  "name": "Game Currency Converter",
+  "short_name": "Game Currency",
+  "description": "See game prices on Steam, SteamDB and Epic Games Store in your own currency, including your bank's conversion fee.",
+  "version": "3.0.0",
+  "homepage_url": "https://github.com/mamdouh-ux/game-currency-converter",
   "permissions": [
     "storage"
+  ],
+  "host_permissions": [
+    "https://store.steampowered.com/*"
   ],
   "icons": {
     "16": "src/assets/icons/icon16.png",
@@ -13,23 +18,20 @@
     "128": "src/assets/icons/icon128.png"
   },
   "action": {
-    "default_popup": "./src/pages/index.html",
+    "default_popup": "src/options/options.html",
+    "default_title": "Game Currency Converter",
     "default_icon": "src/assets/icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
   },
   "background": {
     "scripts": [
-      "./src/background.js"
+      "src/core/rates.js",
+      "src/core/settings.js",
+      "src/background.js"
     ]
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "addon@steam-currency-converter.com",
-      "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
-      }
-    }
   },
   "content_scripts": [
     {
@@ -46,33 +48,79 @@
         "*://checkout.steampowered.com/*"
       ],
       "js": [
-        "./src/utils/api.js",
-        "./src/data/currencies.js",
-        "./src/data/locales.js",
-        "./src/data/constants.js",
-        "./src/data/globals.js",
-        "./src/data/selectors.js",
-        "./src/utils/observers.js",
-        "./src/utils/helpers.js",
-        "./src/utils/price.js",
-        "./src/utils/dom.js",
-        "./src/utils/parsers.js",
-        "./src/utils/custom-currencies.js",
-        "./src/scripts/store.script.js",
-        "./src/scripts/init.script.js",
-        "./src/scripts/changelog.script.js"
+        "src/core/money.js",
+        "src/core/rates.js",
+        "src/core/convert.js",
+        "src/core/settings.js",
+        "src/core/regions.js",
+        "src/data/currencies.js",
+        "src/data/locales.js",
+        "src/data/selectors.js",
+        "src/content/common.js",
+        "src/content/steam-detect.js",
+        "src/content/thirdparty.js",
+        "src/content/steam.js"
       ],
       "css": [
-        "./src/pages/styles/store.style.css"
+        "src/content/content.css"
       ],
       "run_at": "document_end",
       "all_frames": true
+    },
+    {
+      "matches": [
+        "https://steamdb.info/*"
+      ],
+      "exclude_matches": [
+        "https://steamdb.info/login/*",
+        "https://steamdb.info/api/*"
+      ],
+      "js": [
+        "src/core/money.js",
+        "src/core/rates.js",
+        "src/core/convert.js",
+        "src/core/settings.js",
+        "src/core/regions.js",
+        "src/data/currencies.js",
+        "src/data/locales.js",
+        "src/content/common.js",
+        "src/content/steamdb.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://store.epicgames.com/*"
+      ],
+      "exclude_matches": [
+        "https://store.epicgames.com/purchase*",
+        "https://store.epicgames.com/*/purchase*",
+        "https://store.epicgames.com/*/checkout*",
+        "https://store.epicgames.com/checkout*"
+      ],
+      "js": [
+        "src/core/money.js",
+        "src/core/rates.js",
+        "src/core/convert.js",
+        "src/core/settings.js",
+        "src/core/regions.js",
+        "src/data/currencies.js",
+        "src/data/locales.js",
+        "src/content/common.js",
+        "src/content/epic.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "src/assets/*",
         "src/utils/resourceful.js"
       ],
       "matches": [
@@ -81,7 +129,23 @@
       ]
     }
   ],
-  "host_permissions": [
-    "https://store.steampowered.com/*"
-  ]
+  "commands": {
+    "toggle-prices": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Turn price conversion on or off"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "game-currency-converter@mamdouh-ux.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }

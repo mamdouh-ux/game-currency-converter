@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture: SteamDB sales page (synthetic, structure only)</title>
+  </head>
+  <body class="page-sales">
+    <details class="filter-select" id="js-select-cc" data-default="ar">
+      <summary>Currency</summary>
+      <label><input type="radio" name="cc" value="us" /> U.S. Dollar</label>
+      <label><input type="radio" name="cc" value="ar" checked /> LATAM - U.S. Dollar</label>
+    </details>
+    <table class="table-sales" id="sales">
+      <thead>
+        <tr>
+          <th><div class="dt-column-header"><span class="dt-column-title">#</span></div></th>
+          <th><div class="dt-column-header"><span class="dt-column-title">Name</span></div></th>
+          <th><div class="dt-column-header"><span class="dt-column-title"><span>%</span></span></div></th>
+          <th><div class="dt-column-header"><span class="dt-column-title">Price</span></div></th>
+          <th><div class="dt-column-header"><span class="dt-column-title"><span>Rating</span></span></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="app" id="sale-1">
+          <td data-sort="141">1</td>
+          <td><div><a class="b">Game One</a> <span class="cats"><span class="cat cat-red-low">all-time low: <b>$1.00</b> at -90%</span></span></div></td>
+          <td class="price-discount" data-sort="70"><b>-70%</b></td>
+          <td data-sort="400" class="dt-type-numeric">$4.00</td>
+          <td data-sort="86.02" class="dt-type-numeric">86.02%</td>
+        </tr>
+        <tr class="app" id="sale-2">
+          <td data-sort="137">2</td>
+          <td><div><a class="b">Game Two</a> <span class="cats"><span class="cat cat-red-low">2-year low: <b>$2.00</b></span></span></div></td>
+          <td class="price-discount" data-sort="90"><b>-90%</b></td>
+          <td data-sort="300" class="dt-type-numeric">$3.00</td>
+          <td data-sort="94.72" class="dt-type-numeric">94.72%</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
