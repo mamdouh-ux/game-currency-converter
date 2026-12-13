@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Game Currency Converter",
   "short_name": "Game Currency",
-  "description": "See game prices on Steam, SteamDB, Epic Games Store and GG.deals in your own currency, including your bank's conversion fee.",
-  "version": "3.1.0",
+  "description": "See game prices on Steam, SteamDB, Epic Games Store, GOG and GG.deals in your own currency, including your bank's conversion fee.",
+  "version": "3.2.0",
   "homepage_url": "https://github.com/mamdouh-ux/game-currency-converter",
   "permissions": [
     "storage"
@@ -138,6 +138,37 @@
         "src/data/locales.js",
         "src/content/common.js",
         "src/content/ggdeals.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.gog.com/*"
+      ],
+      "exclude_matches": [
+        "https://www.gog.com/checkout*",
+        "https://www.gog.com/order*",
+        "https://www.gog.com/redeem*"
+      ],
+      "exclude_globs": [
+        "https://www.gog.com/??/checkout*",
+        "https://www.gog.com/??/order*",
+        "https://www.gog.com/??/redeem*",
+        "https://www.gog.com/??-??/checkout*"
+      ],
+      "js": [
+        "src/core/money.js",
+        "src/core/rates.js",
+        "src/core/convert.js",
+        "src/core/settings.js",
+        "src/core/regions.js",
+        "src/data/currencies.js",
+        "src/data/locales.js",
+        "src/content/common.js",
+        "src/content/gog.js"
       ],
       "css": [
         "src/content/content.css"

@@ -31,7 +31,7 @@
     manualRate: Object.freeze({ enabled: false, from: "USD", to: "USD", value: null }),
     // "both": original and estimate together. "converted": estimate only.
     display: "both",
-    sites: Object.freeze({ steamStore: true, steamCommunity: true, steamdb: true, epic: true, ggdeals: true }),
+    sites: Object.freeze({ steamStore: true, steamCommunity: true, steamdb: true, epic: true, ggdeals: true, gog: true }),
     // GG.deals: also show the user's own Steam regional price next to its Steam offer.
     ggdealsSteamPrice: true,
     // Add estimates next to prices shown by other extensions (Augmented Steam, SteamDB).
@@ -91,6 +91,7 @@
         steamdb: bool(sites.steamdb, d.sites.steamdb),
         epic: bool(sites.epic, d.sites.epic),
         ggdeals: bool(sites.ggdeals, d.sites.ggdeals),
+        gog: bool(sites.gog, d.sites.gog),
       },
       ggdealsSteamPrice: bool(s.ggdealsSteamPrice, d.ggdealsSteamPrice),
       thirdParty: bool(s.thirdParty, d.thirdParty),

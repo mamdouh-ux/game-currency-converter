@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0
+
+### Added
+- **GOG** support: current prices, prices before a discount, "lowest price in the last 30 days" (marked as a past price), editions, DLC lists and the cart total on product pages, plus the home page, catalog, search and sales. The page's currency comes from GOG's own currency setting on the page (its "prices in …" setting and the footer's currency picker must agree), because GOG writes "$" for several currencies; prices must be written with that currency's sign. On product pages the estimate appears as a small label under the big price, and fixed-height DLC rows keep one line per price. Checkout, order and code-redemption pages are excluded.
+- Popup: a GOG switch under Websites.
+
 ## 3.1.0
 
 ### Added

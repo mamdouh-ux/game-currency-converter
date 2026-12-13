@@ -87,3 +87,17 @@ table.table-prices td > .segc-est,
   white-space: pre-line !important;
   line-height: 1.2;
 }
+
+/* GOG: while our text carries the whole price, hide the sign GOG's stylesheet adds. */
+.segc-gog-plain::before,
+.segc-gog-plain::after {
+  content: none !important;
+}
+
+/* GOG product page: estimate under the buy box's big price. */
+.segc-est.segc-gog-buy {
+  display: block;
+  width: max-content;
+  margin: 0.3em 0 0 auto;
+  font-size: 1em;
+}

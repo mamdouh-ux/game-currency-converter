@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Synthetic GOG product page (older page style): bare numbers in ._price elements,
+     the currency sign is added by the stylesheet, as on gog.com. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture Game | GOG.COM</title>
+<style>
+  body { font-family: sans-serif; }
+  .menu-prices-in-usd ._price::before, ._prices-in-usd ._price::before { content: "$ "; }
+  .menu-prices-in-usd ._price::after, ._prices-in-usd ._price::after { content: " $"; }
+  .menu-curr-symbol-before ._price::after, ._price-currency-symbol-before ._price::after { display: none; }
+  .menu-prices-in-eur ._price::after, ._prices-in-eur ._price::after { content: " €"; }
+  .menu-curr-symbol-after ._price::before, ._price-currency-symbol-after ._price::before { display: none; }
+  .product-actions-price { display: flex; gap: 8px; width: 260px; }
+  .product-actions-price__base-amount { text-decoration: line-through; }
+  .product-tile__prices-inner { display: flex; gap: 6px; width: 160px; }
+</style>
+</head>
+<body class="productcard _prices-in-usd _price-currency-symbol-before">
+<nav class="menu-v3 menu-prices-in-usd menu-curr-symbol-before">
+  <div class="menu-v3__dropdown-item menu-v3__dropdown-item--with-meta">Cart <span id="cart-count" class="menu-v3__dropdown-item-count _price">2</span></div>
+  <div class="menu-v3__dropdown-toolbar-actions">Total: <span id="cart-total" class="menu-v3__dropdown-toolbar-total _price">12.50</span></div>
+</nav>
+
+<h1>Fixture Game</h1>
+<div id="buy" class="product-actions-price product-actions-price--discounted">
+  <span class="product-actions-price__discount">-70%</span>
+  <span id="base" class="product-actions-price__base-amount _price">59.99</span>
+  <span id="final" class="product-actions-price__final-amount _price">17.99</span>
+</div>
+<div class="product-actions__lowest-price-before-discount">
+  Lowest price in the last 30 days before discount:
+  <span id="lowest" class="product-actions__lowest-price-value _price">17.99</span>
+</div>
+
+<div class="edition-picker-list__price"><span id="edition" class="edition-picker-list__price-final _price">31.99</span></div>
+
+<div class="product-tile__prices-inner">
+  <span id="tile-base" class="product-tile__price _price">29.99</span>
+  <span id="tile-final" class="product-tile__price-discounted _price">4.99</span>
+</div>
+<div class="product-tile product-tile--list has-discount"><div class="product-tile__info" style="height:34px;overflow:hidden"><div class="product-tile__prices"><div class="product-tile__prices-inner" style="flex-direction:column">
+  <span id="list-base" class="product-tile__price _price">16.99</span>
+  <span id="list-final" class="product-tile__price-discounted _price">2.55</span>
+</div></div></div></div>
+<div class="product-tile__prices-inner"><span id="tile-zero" class="product-tile__price-discounted _price">0.00</span></div>
+<div><span id="free" class="product-tile__price-discounted _price">Free</span></div>
+
+<p id="prose">Save $5.00 when you buy the series.</p>
+
+<footer>
+  <div class="footer-v3-field footer-v3-field--currency" footer-currency="">
+    <label for="footer-v3-currency-select">Currency:</label>
+    <select id="footer-v3-currency-select" class="footer-v3-select__control ng-valid ng-not-empty"><option value="USD" selected="selected">USD</option></select>
+  </div>
+</footer>
+
+<script>
+  // Prices loaded after the page (e.g. a DLC list), and a price updated in place.
+  setTimeout(() => {
+    const d = document.createElement("div");
+    d.className = "product-tile__prices-inner";
+    d.innerHTML = '<span id="late" class="product-tile__price-discounted _price">9.99</span>';
+    document.body.appendChild(d);
+  }, 600);
+</script>
+</body>
+</html>

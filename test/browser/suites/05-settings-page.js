@@ -101,6 +101,13 @@ module.exports = {
     await page.click("#site-epic");
     await sleep(300);
     check("…and on again", (await S()).sites.epic === true);
+    check("GOG on by default", (await page.$eval("#site-gog", (e) => e.checked)) && (await S()).sites.gog === true);
+    await page.click("#site-gog");
+    await sleep(300);
+    s = await S();
+    check("GOG can be switched off on its own", s.sites.gog === false && s.sites.epic === true && s.sites.ggdeals === true);
+    await page.click("#site-gog");
+    await sleep(300);
 
     // ---- GG.deals switch and its "my own Steam price" option
     check("GG.deals on, with 'show my own Steam price' on by default", (await page.$eval("#site-ggdeals", (e) => e.checked)) && (await page.$eval("#ggdealsSteamPrice", (e) => e.checked)));

@@ -156,7 +156,7 @@ test("settings: global defaults for new users (no assumed commission)", () => {
   assert.equal(d.rounding, "auto");
   assert.equal(d.thirdParty, false);
   assert.equal(d.display, "both");
-  assert.deepEqual(d.sites, { steamStore: true, steamCommunity: true, steamdb: true, epic: true, ggdeals: true });
+  assert.deepEqual(d.sites, { steamStore: true, steamCommunity: true, steamdb: true, epic: true, ggdeals: true, gog: true });
   assert.equal(d.ggdealsSteamPrice, true);
   assert.equal(settings.normalize({ ggdealsSteamPrice: false }).ggdealsSteamPrice, false);
   assert.equal(d.setupDone, false);

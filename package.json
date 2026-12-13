@@ -1,6 +1,6 @@
 {
   "name": "game-currency-converter",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "private": true,
   "description": "Browser extension: see game prices on Steam, SteamDB, Epic Games Store and GG.deals in your own currency, including your bank's conversion fee.",
   "license": "MIT",

@@ -77,7 +77,7 @@ async function main() {
   const baseSettings = { ...live.settings, targetCurrency: "XTS", commissionPct: 5, steamdbRegion: "USD-LATAM", setupDone: true, targetCurrencySource: "user" };
 
   const ctx = { h, server, check, sleep, setStorage, getStorage, patchSettings, OUT, TEST_TABLE, browserName };
-  const suites = fs.readdirSync(path.join(__dirname, "suites")).filter((f) => f.endsWith(".js")).sort();
+  const suites = fs.readdirSync(path.join(__dirname, "suites")).filter((f) => f.endsWith(".js") && (!opt("only") || f.includes(opt("only").split("=")[1]))).sort();
   for (const file of suites) {
     const suite = require(path.join(__dirname, "suites", file));
     if (suite.live && !LIVE) continue;

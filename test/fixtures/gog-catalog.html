@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Synthetic GOG catalog / home page (newer page style): price-value elements whose
+     text includes the currency sign, as on gog.com. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture catalog | GOG.COM</title>
+<style>
+  body { font-family: sans-serif; }
+  .product-tile { display: block; width: 220px; border: 1px solid #ccc; margin: 6px; }
+  .product-tile__price-info { display: flex; gap: 6px; }
+  .base-value { text-decoration: line-through; }
+</style>
+</head>
+<body>
+<nav class="menu-v3 menu-prices-in-usd menu-curr-symbol-before"></nav>
+<span id="range" class="filter__selected"> USD 0.00 - 20.00 </span>
+
+<div id="grid">
+  <product-tile><a class="product-tile" href="https://www.gog.com/en/game/fixture_one">
+    <div class="product-tile__price-info"><product-price>
+      <price-discount>-20%</price-discount>
+      <price-value><span id="t1-base" class="base-value">$9.99</span><span id="t1-final" class="final-value">$7.99</span></price-value>
+    </product-price></div>
+  </a></product-tile>
+  <product-tile><a class="product-tile" href="https://www.gog.com/en/game/fixture_two">
+    <div class="product-tile__price-info"><product-price>
+      <price-value><span id="t2-final" class="final-value">$19.99</span></price-value>
+    </product-price></div>
+  </a></product-tile>
+</div>
+
+<section id="bigspot">
+  <price-value class="is-large bold-base is-bigspot-v2-design"><span id="big-base" class="base-value">$14.99</span><span id="big-final" class="final-value">$7.49</span></price-value>
+</section>
+
+<p id="prose">Games under $10.00 this week.</p>
+
+<footer>
+  <select id="footer-v3-currency-select" class="footer-v3-select__control ng-valid ng-not-empty"><option value="USD" selected="selected">USD</option></select>
+</footer>
+
+<script>
+  // Catalog filters and carousels render tiles later, and Angular updates prices in place.
+  setTimeout(() => {
+    const t = document.createElement("product-tile");
+    t.innerHTML = '<a class="product-tile" href="#"><div class="product-tile__price-info"><product-price><price-value><span id="late" class="final-value">$4.99</span></price-value></product-price></div></a>';
+    document.getElementById("grid").appendChild(t);
+  }, 600);
+  setTimeout(() => { document.getElementById("t2-final").firstChild.nodeValue = "$15.99"; }, 900);
+</script>
+</body>
+</html>
